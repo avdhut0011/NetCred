@@ -1,0 +1,20 @@
+<form method="post" action="{% url 'booking1' %}">
+    {% csrf_token %}
+{{ form.as_p }}
+</form>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book a Tour</title>
+</head>
+<body>
+    <h2>Book Your Tour</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Book Now</button>
+    </form>
+</body>
+</html>

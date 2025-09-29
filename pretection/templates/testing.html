@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flightart - Online Shopping</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #2874f0;
+            color: white;
+        }
+
+        header .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li {
+            margin: 0 15px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        header .search-bar {
+            display: flex;
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+
+        header .search-bar input {
+            padding: 5px;
+            border: none;
+            border-radius: 2px;
+            width: 100%;
+        }
+
+        header .search-bar button {
+            background-color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        header .user-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        header .user-actions button {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 5px 10px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        header .user-actions button:hover {
+            background-color: white;
+            color: #2874f0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #f1f3f6;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero button {
+            padding: 10px 20px;
+            background-color: #fb641b;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .electronics {
+            padding: 20px;
+        }
+
+        .electronics h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .products {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .product-card {
+            text-align: center;
+            margin: 10px;
+        }
+
+        .product-card img {
+            width: 150px;
+            height: 150px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2874f0;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Flightart</div>
+        <nav>
+            <ul>
+                <li><a href="#">Kilos</a></li>
+                <li><a href="#">Mobiles</a></li>
+                <li><a href="#">Fashion</a></li>
+                <li><a href="#">Electronics</a></li>
+                <li><a href="#">Home & Furniture</a></li>
+                <li><a href="#">Appliances</a></li>
+            </ul>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands and more">
+            <button>🔍</button>
+        </div>
+        <div class="user-actions">
+            <!-- <button onclick="openLogin()">Login</button> -->
+            <a href="{% url 'login' %}" class="btn btn-dark">Login</a>
+            <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+
+            <button onclick="openCart()">Cart</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Domestic flights</h1>
+        <p>Starts at ₹1,299</p>
+        <button onclick="bookFlight()">Book now</button>
+    </section>
+
+    <section class="electronics">
+        <h2>Best of Electronics</h2>
+        <div class="products">
+            <div class="product-card">
+                <img src="{% static 'th.jpg' %}" alt="Product 1">
+                <h3>Product 1</h3>
+                <p>₹10,000</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'th1.jpg' %}" alt="Product 2">
+                <h3>Product 2</h3>
+                <p>₹15,000</p>
+            </div>
+
+            <div class="product-card">
+                <img src="{% static 'th.jpg' %}" alt="Product 1">
+                <h3>Product 3</h3>
+                <p>₹10,000</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'th1.jpg' %}" alt="Product 2">
+                <h3>Product 4</h3>
+                <p>₹15,000</p>
+            </div>
+
+            <div class="product-card">
+                <img src="{% static 'th.jpg' %}" alt="Product 1">
+                <h3>Product 5</h3>
+                <p>₹10,000</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'th1.jpg' %}" alt="Product 2">
+                <h3>Product 6</h3>
+                <p>₹15,000</p>
+            </div>
+
+            <div class="product-card">
+                <img src="{% static 'th.jpg' %}" alt="Product 1">
+                <h3>Product 7</h3>
+                <p>₹10,000</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'th1.jpg' %}" alt="Product 2">
+                <h3>Product 8</h3>
+                <p>₹15,000</p>
+            </div>
+            <!-- Add more product cards as needed -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Flightart. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function bookFlight() {
+            alert("Thank you for booking a flight with us!");
+        }
+
+        function openLogin() {
+            alert("Login button clicked! Redirect to login page.");
+            // You can redirect to a login page or open a login modal here.
+        }
+
+        function openCart() {
+            alert("Cart button clicked! Redirect to cart page.");
+            // You can redirect to a cart page or open a cart modal here.
+        }
+    </script>
+</body>
+</html>

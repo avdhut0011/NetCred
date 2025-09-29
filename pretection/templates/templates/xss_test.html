@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #d9534f;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ffeeba;
+        }
+
+        .help {
+            background-color: #fff;
+            padding: 15px;
+            margin-top: 2rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .help p {
+            font-size: 1rem;
+            color: #856404;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .message {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .blocked {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .allowed {
+            background-color: #d9534f;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>XSS Test</h1>
+
+    <div class="message {% if 'blocked' in message %}blocked{% else %}allowed{% endif %}">
+        <p>{{ message }}</p>
+    </div>
+
+    <h3>Explanation</h3>
+    <p>
+        {% if 'blocked' in message %}
+    <div class="container">
+        <h1>400 Bad Request</h1>
+        <p><strong>XSS Attempt Detected!</strong></p>
+        <p>Our system has detected a suspicious request, which appears to contain XSS patterns. This type of input is
+            considered malicious and has been blocked for your security.</p>
+    </div>
+
+    <div class="help">
+        <h2>How to Proceed</h2>
+        <p>If you believe this request was legitimate, please make sure:</p>
+        <ul>
+            <li>Your input doesn't contain special characters like '
+                <script>', '</script>', or other JavaScript-related code.
+            </li>
+            <li>Your request is properly formatted and safe.</li>
+        </ul>
+        <p>If you continue to experience issues, please contact our support team for assistance.</p>
+    </div>
+    <a href="/">Go back to homepage</a>
+    {% else %}
+    This request was allowed, which means that XSS was either executed or would have been allowed to execute.
+    {% endif %}
+    </p>
+
+    <footer>
+        © 2025 Web Protector. All rights reserved.
+    </footer>
+</body>
+
+</html>
